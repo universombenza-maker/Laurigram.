@@ -1,6 +1,6 @@
 # Laurigram
 
-Rede social móvel e leve, com publicações de texto e fotografias comprimidas. **Vídeos não fazem parte desta versão.**
+Rede social móvel e leve, com publicações gratuitas e ilimitadas de texto e fotografias comprimidas. **Vídeos não fazem parte desta versão.**
 
 ## Stack
 - Next.js App Router
