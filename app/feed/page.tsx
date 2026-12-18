@@ -1,10 +1,31 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import PostComposer from "@/components/post-composer";
+import PostList from "@/components/post-list";
 
 export default async function FeedPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/");
-  const { data: profile } = await supabase.from("profiles").select("full_name,username,avatar_url,is_verified").eq("id",user.id).maybeSingle();
-  return <main className="shell"><header className="topbar"><a className="brand" href="/"><span className="brand-mark">L</span> laurigram</a><form action="/auth/signout" method="post"><button className="admin-link" style={{background:"none",border:0,cursor:"pointer"}}>Terminar sessão</button></form></header><section style={{maxWidth:760,width:"100%",margin:"55px auto"}}><span className="eyebrow">O TEU ESPAÇO</span><h1 style={{fontFamily:"Manrope",fontSize:36}}>Olá, {profile?.full_name || user.email?.split("@")[0] || "amigo"} 👋</h1><p style={{color:"#b7adc8",lineHeight:1.7}}>A tua conta está ligada ao Supabase. Estamos a preparar o feed de publicações, fotografias, stories e interacções.</p><div className="auth-card" style={{marginTop:25}}><h2 style={{fontFamily:"Manrope"}}>O feed está a ser preparado</h2><p style={{color:"#b7adc8",lineHeight:1.7}}>Nesta primeira etapa confirmámos a autenticação e a ligação ao teu perfil. Ainda não publicamos nem mostramos dados fictícios.</p><a href="/" className="primary-btn" style={{marginTop:20}}>Voltar ao início <span>→</span></a></div></section></main>;
+  const [{ data: profile }, { data: posts }] = await Promise.all([
+    supabase.from("profiles").select("full_name,username,avatar_url,is_verified").eq("id", user.id).maybeSingle(),
+    supabase.from("laurigram_posts").select("id,user_id,content,image_urls,created_at").order("created_at", { ascending: false }).limit(30)
+  ]);
+  const userIds = [...new Set((posts || []).map(p => p.user_id))];
+  const { data: authors } = userIds.length
+    ? await supabase.from("profiles").select("id,full_name,username,avatar_url,is_verified").in("id", userIds)
+    : { data: [] };
+  const authorMap = Object.fromEntries((authors || []).map(a => [a.id, a]));
+  const { count: ownPostCount } = await supabase.from("laurigram_posts").select("*", { count: "exact", head: true }).eq("user_id", user.id);
+
+  return <main className="shell">
+    <header className="topbar"><a className="brand" href="/"><span className="brand-mark">L</span> laurigram</a><div style={{display:"flex",alignItems:"center",gap:18}}><a className="top-note" href="/privacidade">Privacidade</a><form action="/auth/signout" method="post"><button className="admin-link" style={{background:"none",border:0,cursor:"pointer"}}>Sair</button></form></div></header>
+    <section className="feed-layout">
+      <aside className="feed-sidebar"><div className="profile-mini"><div className="avatar-circle">{(profile?.full_name || user.email || "L").slice(0,1).toUpperCase()}</div><div><strong>{profile?.full_name || "A tua conta"}</strong><span>@{profile?.username || "utilizador"}</span></div></div><p className="sidebar-stat"><strong>{ownPostCount || 0}/10</strong><span>publicações grátis usadas</span></p><a className="sidebar-link" href="/privacidade">Política de Privacidade</a></aside>
+      <div className="feed-main"><div className="feed-title"><div><span className="eyebrow">A TUA COMUNIDADE</span><h1>Feed</h1></div><span className="feed-count">Até 10 posts grátis</span></div>
+        <PostComposer userId={user.id} />
+        <PostList posts={(posts || []).map(p => ({...p, author: authorMap[p.user_id] || null}))} currentUserId={user.id} />
+      </div>
+    </section>
+  </main>;
 }
