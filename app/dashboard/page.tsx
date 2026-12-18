@@ -1,0 +1,39 @@
+import { createClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
+import BrandLogo from "@/components/brand-logo";
+export const dynamic="force-dynamic";
+const money=(v:number)=>new Intl.NumberFormat("pt-AO",{maximumFractionDigits:0}).format(v||0)+" Kz";
+const date=(v:string)=>new Date(v).toLocaleDateString("pt-AO",{day:"2-digit",month:"short",year:"numeric"});
+const status=(s:string)=>({pending:"Pendente",requested:"Solicitado",instructions_sent:"Instruções enviadas",payment_submitted:"Pagamento submetido",approved:"Aprovado",rejected:"Rejeitado",paid:"Pago"}[s]||s);
+export default async function DashboardPage(){
+ const db=await createClient();const {data:{user}}=await db.auth.getUser();if(!user)redirect("/");
+ const [p,w,t,gi,go,buy,wd,n,v]=await Promise.all([
+ db.from("profiles").select("full_name,username,is_verified,is_verified_until").eq("id",user.id).maybeSingle(),
+ db.from("laurigram_wallets").select("credit_balance_kz,credits_balance,earnings_available_kz,earnings_pending_kz").eq("user_id",user.id).maybeSingle(),
+ db.from("laurigram_wallet_transactions").select("id,transaction_type,amount_kz,status,description,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(12),
+ db.from("laurigram_gift_sends").select("id,gift_name,creator_share_kz,created_at").eq("creator_user_id",user.id).order("created_at",{ascending:false}).limit(10),
+ db.from("laurigram_gift_sends").select("id,gift_name,amount_kz,created_at").eq("sender_user_id",user.id).order("created_at",{ascending:false}).limit(10),
+ db.from("laurigram_credit_purchase_requests").select("id,credits,amount_kz,status,payment_instructions,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(10),
+ db.from("laurigram_withdrawal_requests").select("id,net_amount_kz,fee_amount_kz,status,requested_at,admin_note").eq("user_id",user.id).order("requested_at",{ascending:false}).limit(10),
+ db.from("laurigram_notifications").select("id,title,message,is_read,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(8),
+ db.from("laurigram_verification_requests").select("id,status,price_credits,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(5)
+ ]);
+ const profile=p.data, wallet=w.data, incoming=gi.data||[],outgoing=go.data||[],expiry=profile?.is_verified_until?new Date(profile.is_verified_until):null,days=expiry&&expiry.getTime()>Date.now()?Math.ceil((expiry.getTime()-Date.now())/86400000):0;
+ const list=(rows:any[],render:(x:any)=>any,empty:string)=>(rows.length?rows.map(render):<p className="dash-empty">{empty}</p>);
+ return <main className="shell"><header className="topbar"><a className="brand" href="/feed"><BrandLogo size={40}/> laurigram</a><nav className="dash-nav"><a href="/feed">Feed</a><a href="/profile">Perfil</a><a href="/wallet">Carteira</a><form action="/auth/signout" method="post"><button>Sair</button></form></nav></header><section className="dash-wrap">
+ <div className="dash-head"><div><span className="eyebrow">A TUA CONTA</span><h1>Painel do utilizador</h1><p>Olá, {profile?.full_name||user.email}. Acompanha aqui a tua actividade, carteira e ganhos.</p></div><a className="dash-primary" href="/feed">＋ Nova publicação</a></div>
+ <div className="dash-grid">
+ <article className="dash-card dash-wallet"><span>Saldo de créditos</span><strong>{money(Number(wallet?.credit_balance_kz??Number(wallet?.credits_balance||0)*30))}</strong><small>1 crédito = 30 Kz</small><a href="/wallet">Gerir carteira →</a></article>
+ <article className="dash-card"><span>Ganhos disponíveis</span><strong>{money(Number(wallet?.earnings_available_kz||0))}</strong><small>Prontos para levantamento</small></article>
+ <article className="dash-card"><span>Ganhos pendentes</span><strong>{money(Number(wallet?.earnings_pending_kz||0))}</strong><small>Em processamento</small></article>
+ <article className="dash-card"><span>Presentes recebidos</span><strong>{money(incoming.reduce((s,x)=>s+Number(x.creator_share_kz||0),0))}</strong><small>Parte do criador · últimos 10</small></article>
+ <article className="dash-card"><span>Presentes enviados</span><strong>{money(outgoing.reduce((s,x)=>s+Number(x.amount_kz||0),0))}</strong><small>Últimos 10 registos</small></article>
+ <article className="dash-card"><span>Publicações</span><strong>∞</strong><small>Grátis e ilimitadas</small><a href="/feed">Abrir feed →</a></article></div>
+ <div className="dash-columns"><section className="dash-panel"><div className="dash-panel-title"><div><span className="eyebrow">CARTEIRA</span><h2>Movimentos recentes</h2></div><a href="/wallet">Ver carteira</a></div>{list(t.data||[],x=><div className="dash-row" key={x.id}><div><b>{x.description||x.transaction_type}</b><small>{date(x.created_at)} · {status(x.status)}</small></div><strong>{money(Number(x.amount_kz))}</strong></div>,"Ainda não existem movimentos.")}</section>
+ <section className="dash-panel"><div className="dash-panel-title"><div><span className="eyebrow">PRESENTES</span><h2>Recebidos</h2></div></div>{list(incoming,x=><div className="dash-row" key={x.id}><div><b>{x.gift_name}</b><small>{date(x.created_at)}</small></div><strong>+{money(Number(x.creator_share_kz))}</strong></div>,"Ainda não recebeste presentes.")}</section></div>
+ <div className="dash-columns"><section className="dash-panel"><div className="dash-panel-title"><div><span className="eyebrow">COMPRAS</span><h2>Pedidos de créditos</h2></div></div>{list(buy.data||[],x=><div className="dash-row" key={x.id}><div><b>{x.credits} créditos · {money(Number(x.amount_kz))}</b><small>{date(x.created_at)} · {status(x.status)}</small>{x.payment_instructions&&<small>Pagamento: {x.payment_instructions}</small>}</div><span className="dash-status">{status(x.status)}</span></div>,"Ainda não fizeste compras de créditos.")}</section>
+ <section className="dash-panel"><div className="dash-panel-title"><div><span className="eyebrow">LEVANTAMENTOS</span><h2>Histórico</h2></div></div>{list(wd.data||[],x=><div className="dash-row" key={x.id}><div><b>{money(Number(x.net_amount_kz))} líquidos</b><small>{date(x.requested_at)} · Taxa {money(Number(x.fee_amount_kz))} · {status(x.status)}</small>{x.admin_note&&<small>{x.admin_note}</small>}</div><span className="dash-status">{status(x.status)}</span></div>,"Ainda não pediste levantamentos.")}</section></div>
+ <div className="dash-columns"><section className="dash-panel"><div className="dash-panel-title"><div><span className="eyebrow">SELO AZUL</span><h2>Verificação</h2></div></div>{profile?.is_verified&&days>0?<div className="dash-verified"><b>✓ Selo Azul activo</b><strong>{days} dias restantes</strong><small>Expira em {date(expiry!.toISOString())}</small></div>:<p className="dash-empty">Não tens um Selo Azul activo.</p>}{list(v.data||[],x=><div className="dash-row" key={x.id}><div><b>Pedido de Selo Azul</b><small>{date(x.created_at)} · {status(x.status)}</small></div><span className="dash-status">{status(x.status)}</span></div>,"")}</section>
+ <section className="dash-panel"><div className="dash-panel-title"><div><span className="eyebrow">NOTIFICAÇÕES</span><h2>Actualizações</h2></div></div>{list(n.data||[],x=><div className="dash-row" key={x.id}><div><b>{x.title}</b><small>{x.message} · {date(x.created_at)}</small></div><span className="dash-status">{x.is_read?"Lida":"Nova"}</span></div>,"Não tens notificações.")}</section></div>
+ <p className="dash-note">Os totais de presentes apresentados correspondem aos últimos 10 registos. Os movimentos detalhados são apresentados na carteira.</p></section></main>;
+}
