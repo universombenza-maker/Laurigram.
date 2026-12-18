@@ -1,0 +1,3 @@
+export default function PrivacyPage() {
+  return <main className="shell"><header className="topbar"><a className="brand" href="/"><span className="brand-mark">L</span> laurigram</a></header><article style={{maxWidth:760,margin:"60px auto",lineHeight:1.8,color:"#d8cde9"}}><h1>Política de Privacidade</h1><p>O Laurigram está em desenvolvimento. Esta página será actualizada com informação completa sobre os dados recolhidos, a sua utilização, armazenamento, segurança e os direitos dos utilizadores antes do lançamento público.</p><p>Para questões de privacidade, contacte a equipa do Laurigram através dos canais oficiais que serão publicados nesta página.</p><p style={{color:"#8f829f",fontSize:12}}>Última actualização: Dezembro de 2026.</p></article></main>;
+}
