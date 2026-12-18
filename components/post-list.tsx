@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
-type Post = { id:string; user_id:string; content:string; image_urls:string[]; created_at:string; author:{full_name:string|null;username:string|null;avatar_url:string|null;is_verified:boolean}|null };
+type Post = { id:string; user_id:string; content:string; image_urls:string[]; created_at:string; author:{full_name:string|null;username:string|null;avatar_url:string|null;is_verified:boolean;is_verified_until:string|null}|null };
 export default function PostList({ posts, currentUserId }: { posts:Post[]; currentUserId:string }) {
   const [busy, setBusy] = useState<string|null>(null);
   const [comments, setComments] = useState<Record<string,string>>({});
@@ -26,7 +26,7 @@ export default function PostList({ posts, currentUserId }: { posts:Post[]; curre
   }
   if (!posts.length) return <div className="empty-feed"><span>✦</span><h3>O teu feed começa aqui</h3><p>Faz a primeira publicação e partilha um momento com a comunidade.</p></div>;
   return <div className="post-list">{posts.map(post=><article className="post-card" key={post.id}>
-    <header className="post-author"><div className="avatar-circle">{(post.author?.full_name || post.author?.username || "L").slice(0,1).toUpperCase()}</div><div><strong>{post.author?.full_name || "Utilizador"} {post.author?.is_verified && <span className="verified-mark">✓</span>}</strong><span>@{post.author?.username || "laurigram"} · {new Date(post.created_at).toLocaleString("pt-AO",{dateStyle:"medium",timeStyle:"short"})}</span></div></header>
+    <header className="post-author"><div className="avatar-circle">{(post.author?.full_name || post.author?.username || "L").slice(0,1).toUpperCase()}</div><div><strong>{post.author?.full_name || "Utilizador"} {post.author?.is_verified && post.author?.is_verified_until && new Date(post.author.is_verified_until)>new Date() && <><span className="verified-mark">✓</span><small className="badge-days">{Math.max(1,Math.ceil((new Date(post.author.is_verified_until).getTime()-Date.now())/86400000))}d</small></>}</strong><span>@{post.author?.username || "laurigram"} · {new Date(post.created_at).toLocaleString("pt-AO",{dateStyle:"medium",timeStyle:"short"})}</span></div></header>
     {post.content && <p className="post-content">{post.content}</p>}
     {post.image_urls?.length > 0 && <div className="post-images">{post.image_urls.map(url=><img key={url} src={url} alt="Fotografia publicada no Laurigram" loading="lazy"/>)}</div>}
     <div className="post-actions"><button disabled={busy===post.id} onClick={()=>like(post.id)}>♡ Gostar</button><span>Comentários</span></div>
