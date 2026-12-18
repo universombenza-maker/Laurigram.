@@ -17,7 +17,27 @@ export async function proxy(request: NextRequest) {
       }
     }
   });
-  await supabase.auth.getClaims();
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const userId = claimsData?.claims?.sub;
+  if (typeof userId === "string" &&
+      !request.nextUrl.pathname.startsWith("/account-restricted") &&
+      !request.nextUrl.pathname.startsWith("/auth/signout")) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("account_status,suspended_until")
+      .eq("id", userId)
+      .maybeSingle();
+    const suspendedNow = profile?.account_status === "suspended" &&
+      !!profile.suspended_until &&
+      new Date(profile.suspended_until).getTime() > Date.now();
+    const blocked = profile?.account_status === "blocked";
+    if (blocked || suspendedNow) {
+      const restrictedUrl = request.nextUrl.clone();
+      restrictedUrl.pathname = "/account-restricted";
+      restrictedUrl.search = "";
+      response = NextResponse.redirect(restrictedUrl);
+    }
+  }
   response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
