@@ -38,3 +38,66 @@
 .stories-row{display:flex;gap:15px;overflow-x:auto;padding:4px 2px 9px}.story-item,.story-create{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.story-ring,.story-avatar{width:60px;height:60px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#9b6cff,#ef76c8,#ffb15c);display:grid;place-items:center}.story-ring img{width:100%;height:100%;border:2px solid #1b1429;border-radius:50%;object-fit:cover}.story-avatar{background:#38284d;color:#fff;font-size:25px;border:2px dashed #a77cff;cursor:pointer}.story-item small,.story-create small{max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c9b7e4;font-size:10px}.story-expiry{font-size:10px;color:var(--muted);margin:8px 0 0}
 .profile-page{max-width:720px;width:100%;margin:36px auto 70px}.profile-page h1{font:800 32px Manrope;margin:8px 0}.profile-page>p{font-size:13px;color:var(--muted);margin-bottom:20px}.profile-editor{background:#1b1429;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}.profile-cover-preview{height:150px;border-radius:12px;background:linear-gradient(120deg,#50336d,#241a34);background-size:cover;background-position:center;display:flex;align-items:end;justify-content:end;padding:10px}.profile-cover-preview label,.profile-avatar-edit label{background:#120d1dce;color:#fff;padding:9px 12px;border-radius:9px;font-size:11px;cursor:pointer}.profile-cover-preview label input,.profile-avatar-edit label input{display:block;width:1px;height:1px;opacity:0}.profile-avatar-edit{display:flex;align-items:center;gap:13px;margin-top:-4px}.profile-avatar-edit img,.profile-avatar-edit>span{width:68px;height:68px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#8958ef,#e56bc1);display:grid;place-items:center;font-size:24px;font-weight:800}.profile-editor>label{display:grid;gap:7px;font-size:12px;color:#d9cfe8}.profile-editor>label input,.profile-editor textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#120d1d;color:white;font:13px 'DM Sans'}.profile-editor textarea{min-height:90px;resize:vertical}
 @media(max-width:520px){.stories-panel{padding:13px}.profile-page{margin:24px auto 50px}.profile-editor{padding:13px}.profile-cover-preview{height:120px}}
+
+/* Feed e perfil com linguagem visual inspirada em redes sociais clássicas */
+body:has(.feed-layout),body:has(.fb-profile){background:#f0f2f5;color:#1c1e21}
+.shell:has(.feed-layout) .topbar,.shell:has(.fb-profile) .topbar{background:#fff;border-bottom:1px solid #ddd;box-shadow:0 1px 3px #00000010}
+.shell:has(.feed-layout) .brand,.shell:has(.fb-profile) .brand{color:#1877f2}
+.shell:has(.feed-layout) .top-note,.shell:has(.fb-profile) .top-note{color:#65676b}
+.feed-layout{max-width:1100px;gap:22px;margin-top:28px}
+.feed-sidebar,.composer,.post-card,.stories-panel,.empty-feed{background:#fff;border:1px solid #dddfe2;border-radius:12px;box-shadow:0 1px 2px #0000000d;color:#1c1e21}
+.feed-sidebar{padding:16px}
+.profile-mini strong,.post-author strong{color:#1c1e21;font-size:14px}
+.profile-mini span,.post-author span,.sidebar-stat span,.post-actions span{color:#65676b}
+.sidebar-stat{border-color:#e4e6eb}
+.sidebar-stat strong{color:#1877f2}
+.sidebar-link{color:#1877f2;font-weight:700}
+.feed-title h1{color:#1c1e21}
+.feed-title .eyebrow{color:#1877f2}
+.feed-count{color:#65676b;border-color:#dddfe2}
+.composer textarea{color:#1c1e21}
+.composer textarea::placeholder{color:#65676b}
+.composer-actions{border-color:#e4e6eb}
+.photo-button{background:#e7f3ff;color:#1877f2}
+.publish-button,.primary-button{background:#1877f2;color:#fff}
+.post-content{color:#1c1e21}
+.post-actions{border-color:#e4e6eb;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.post-actions button{background:transparent;color:#65676b;border-radius:8px;font-size:12px;padding:10px 4px}
+.post-actions button:hover{background:#f0f2f5;color:#1877f2}
+.comment-row input{background:#f0f2f5;color:#1c1e21;border:0;border-radius:22px;padding:12px 15px}
+.comment-row button{background:#1877f2;color:#fff}
+.avatar-circle{background:#e4e6eb;color:#1877f2;overflow:hidden}
+.verified-mark,.fb-verified{background:#1877f2;color:#fff!important}
+.stories-panel{padding:15px}
+.stories-head h2{color:#1c1e21}
+.story-item small,.story-create small{color:#65676b}
+.gift-picker{background:#f0f2f5;border-color:#d5e5fa}
+.gift-picker-head strong{color:#1c1e21}
+.gift-picker-head button{color:#1877f2}
+.gift-options button{background:#fff;color:#1c1e21;border-color:#dddfe2}
+.gift-options button small,.gift-note{color:#65676b}
+.empty-feed h3{color:#1c1e21}
+.empty-feed p{color:#65676b}
+.fb-profile{max-width:940px;width:100%;margin:28px auto 60px;background:#fff;border:1px solid #dddfe2;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px #0000000d;color:#1c1e21}
+.fb-cover{height:280px;background:linear-gradient(135deg,#c9d9ed,#e7edf5 55%,#c8d8e8);background-size:cover;background-position:center}
+.fb-profile-main{display:flex;align-items:flex-end;gap:22px;padding:0 28px 20px;border-bottom:1px solid #dddfe2}
+.fb-avatar{width:150px;height:150px;flex:0 0 150px;margin-top:-68px;border:5px solid white;border-radius:50%;display:grid;place-items:center;background:#e4e6eb;color:#1877f2;font-size:48px;font-weight:800;overflow:hidden}
+.fb-avatar img{width:100%;height:100%;object-fit:cover}
+.fb-profile-info{padding:12px 0 0}
+.fb-profile-info h1{font:800 30px Manrope;margin:0 0 5px;color:#1c1e21}
+.fb-profile-info p{margin:0;color:#65676b;font-size:13px}
+.fb-verified{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:13px;vertical-align:middle}
+.fb-stats{display:flex;gap:18px;margin-top:12px;color:#65676b;font-size:12px}
+.fb-stats b{color:#1c1e21}
+.fb-profile-tabs{display:flex;gap:25px;padding:0 28px;border-bottom:1px solid #dddfe2}
+.fb-profile-tabs a{padding:16px 4px;color:#65676b;font-size:13px;font-weight:700}
+.fb-profile-tabs a.active{color:#1877f2;border-bottom:3px solid #1877f2}
+.fb-edit-heading{padding:22px 25px 5px}
+.fb-edit-heading h2{font:800 20px Manrope;margin:6px 0;color:#1c1e21}
+.fb-edit-heading p{font-size:12px;color:#65676b}
+.fb-profile .profile-editor{margin:12px 24px 25px;background:#f7f8fa;border:1px solid #dddfe2;color:#1c1e21}
+.fb-profile .profile-editor>label{color:#1c1e21}
+.fb-profile .profile-editor>label input,.fb-profile .profile-editor textarea{background:#fff;color:#1c1e21;border-color:#ccd0d5}
+.fb-profile .profile-cover-preview{border:1px solid #ccd0d5}
+.fb-profile .profile-avatar-edit label,.fb-profile .profile-cover-preview label{background:#1877f2;color:#fff}
+@media(max-width:650px){.feed-layout{margin:16px auto 40px;gap:12px}.feed-sidebar{background:#fff}.post-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-profile{margin:16px auto 40px}.fb-cover{height:180px}.fb-profile-main{align-items:center;flex-direction:column;text-align:center;gap:8px;padding:0 14px 18px}.fb-avatar{width:118px;height:118px;flex-basis:118px;margin-top:-55px}.fb-profile-info h1{font-size:24px}.fb-stats{justify-content:center;gap:12px;flex-wrap:wrap}.fb-profile-tabs{padding:0 15px}.fb-edit-heading{padding:18px 15px 4px}.fb-profile .profile-editor{margin:10px 12px 15px}}
