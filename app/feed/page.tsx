@@ -9,7 +9,7 @@ export default async function FeedPage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/");
   const [{ data: profile }, { data: posts }] = await Promise.all([
-    supabase.from("profiles").select("full_name,username,avatar_url,is_verified,is_verified_until").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("full_name,username,avatar_url,is_verified,is_verified_until,account_status,suspended_until").eq("id", user.id).maybeSingle(),
     supabase.from("laurigram_posts").select("id,user_id,content,image_urls,created_at").order("created_at", { ascending: false }).limit(30)
   ]);
   const userIds = [...new Set((posts || []).map(p => p.user_id))];
