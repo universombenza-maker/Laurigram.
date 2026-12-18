@@ -27,7 +27,7 @@ export default function AdminActions({kind,id,status}:{kind:"credit"|"withdrawal
   return <div className="admin-actions">
     {kind==="credit" && status!=="payment_submitted" && <><input aria-label="Instruções de pagamento" placeholder="Número Express / instruções" value={instructions} onChange={e=>setInstructions(e.target.value)}/><button disabled={busy||instructions.trim().length<5} onClick={()=>run("instructions")}>Enviar instruções</button></>}
     {kind==="credit" && status==="payment_submitted" && <button disabled={busy} onClick={()=>run("approve")}>Confirmar pagamento</button>}
-    {kind!=="credit" && <><input aria-label="Nota administrativa" placeholder="Nota (opcional)" value={note} onChange={e=>setNote(e.target.value)}/><button disabled={busy} onClick={()=>run("approve")}>Aprovar</button><button className="danger" disabled={busy} onClick={()=>run("reject")}>Rejeitar</button>{kind==="withdrawal" && <button disabled={busy} onClick={()=>run("paid")}>Marcar pago</button>}</>}
+    {kind==="verification" && <><input aria-label="Nota administrativa" placeholder="Nota (opcional)" value={note} onChange={e=>setNote(e.target.value)}/><button disabled={busy} onClick={()=>run("approve")}>Aprovar</button><button className="danger" disabled={busy} onClick={()=>run("reject")}>Rejeitar</button></>}{kind==="withdrawal" && <><input aria-label="Nota administrativa" placeholder="Nota (opcional)" value={note} onChange={e=>setNote(e.target.value)}/><button disabled={busy} onClick={()=>run("paid")}>Marcar pago</button><button className="danger" disabled={busy} onClick={()=>run("reject")}>Rejeitar e devolver saldo</button></>}
     {message && <small>{message}</small>}
   </div>;
 }
