@@ -160,3 +160,48 @@ body:has(.feed-layout),body:has(.fb-profile){background:#f0f2f5;color:#1c1e21}
 .admin-notify-form label{display:grid;gap:7px;font-size:13px;font-weight:700;color:var(--text,#222)}
 .admin-notify-form input,.admin-notify-form select,.admin-notify-form textarea{width:100%;padding:12px;border:1px solid #ccd0d5;border-radius:9px;background:#fff;color:#1c1e21;font:inherit}
 .admin-notify-feedback{font-size:13px;color:#1877f2;font-weight:700}
+
+/* Identidade Laurigram: roxo e preto em todo o feed e painel */
+body:has(.feed-layout),body:has(.admin-wrap),body:has(.fb-profile){background:radial-gradient(ellipse at 12% 8%,rgba(117,65,190,.2),transparent 38%),#100b1d!important;color:#f7f3ff!important}
+.shell:has(.feed-layout) .topbar,.shell:has(.fb-profile) .topbar,.shell:has(.admin-wrap) .topbar{background:#100b1d!important;border-color:rgba(255,255,255,.1)!important;box-shadow:none!important}
+.shell:has(.feed-layout) .brand,.shell:has(.fb-profile) .brand,.shell:has(.admin-wrap) .brand{color:#f7f3ff!important}
+.shell:has(.feed-layout) .top-note,.shell:has(.fb-profile) .top-note{color:#b7adc8!important}
+.feed-shortcuts{background:#171022!important;border-color:rgba(255,255,255,.1)!important}
+.feed-shortcuts a{color:#b7adc8!important}
+.feed-shortcuts a.active{color:#c7a7ff!important;border-color:#9b6cff!important}
+.feed-top-actions a{background:#241b35!important;color:#e6d7ff!important}
+.feed-sidebar,.composer,.post-card,.stories-panel,.empty-feed{background:#1b1429!important;border:1px solid rgba(255,255,255,.1)!important;color:#f7f3ff!important;box-shadow:0 8px 25px #0003!important}
+.profile-mini strong,.post-author strong,.stories-head h2,.gift-picker-head strong,.empty-feed h3,.fb-profile-info h1,.fb-edit-heading h2{color:#f7f3ff!important}
+.profile-mini span,.post-author span,.sidebar-stat span,.post-actions span,.story-item small,.story-create small,.empty-feed p{color:#b7adc8!important}
+.sidebar-stat{border-color:rgba(255,255,255,.1)!important}.sidebar-stat strong{color:#c7a7ff!important}.sidebar-link{color:#c7a7ff!important}
+.feed-title h1,.post-content{color:#f7f3ff!important}.feed-title .eyebrow{color:#c09cff!important}.feed-count{color:#c9b7e4!important;border-color:rgba(255,255,255,.15)!important}
+.composer textarea{color:#f7f3ff!important}.composer textarea::placeholder{color:#827690!important}.composer-actions{border-color:rgba(255,255,255,.1)!important}
+.photo-button,.post-actions button,.comment-row button{background:#302342!important;color:#e4d4ff!important}
+.publish-button,.primary-button,.admin-actions button,.fb-profile .profile-avatar-edit label,.fb-profile .profile-cover-preview label{background:linear-gradient(100deg,#8958ef,#c55bd2)!important;color:#fff!important}
+.post-engagement{color:#b7adc8!important;border-color:rgba(255,255,255,.1)!important}
+.post-actions{border-color:rgba(255,255,255,.1)!important}.post-actions button{color:#d8c8ed!important}.post-actions button:hover{background:#302342!important;color:#fff!important}
+.post-images img{background:#100b1d!important}
+.comment-row input{background:#120d1d!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important}
+.avatar-circle{background:linear-gradient(135deg,#8958ef,#e56bc1)!important;color:white!important}
+.verified-mark,.fb-verified{background:#348df0!important;color:#fff!important}
+.gift-picker{background:#211832!important;border-color:#9b6cff55!important}
+.gift-picker-head button{color:#c9b7e4!important}.gift-options button{background:#302342!important;color:#fff!important;border-color:rgba(255,255,255,.1)!important}.gift-options button small,.gift-note{color:#c9b7e4!important}
+.fb-profile{background:#1b1429!important;border-color:rgba(255,255,255,.1)!important;color:#f7f3ff!important}
+.fb-cover{background:linear-gradient(135deg,#50336d,#241a34)!important}
+.fb-profile-main,.fb-profile-tabs{border-color:rgba(255,255,255,.1)!important}
+.fb-avatar{border-color:#1b1429!important;background:#302342!important;color:#d2b6ff!important}
+.fb-profile-info p,.fb-stats,.fb-edit-heading p{color:#b7adc8!important}.fb-stats b{color:#f7f3ff!important}
+.fb-profile-tabs a{color:#b7adc8!important}.fb-profile-tabs a.active{color:#c7a7ff!important;border-color:#9b6cff!important}
+.fb-edit-heading .eyebrow{color:#c09cff!important}
+.fb-profile .profile-editor{background:#171022!important;border-color:rgba(255,255,255,.1)!important;color:#f7f3ff!important}
+.fb-profile .profile-editor>label{color:#e6d7ff!important}.fb-profile .profile-editor>label input,.fb-profile .profile-editor textarea{background:#100b1d!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}
+.admin-wrap{color:#f7f3ff!important}.admin-stat,.admin-section{background:#1b1429!important;border-color:rgba(255,255,255,.1)!important}
+.admin-heading h1,.admin-section-title h2,.admin-item strong{color:#f7f3ff!important}
+.admin-heading p,.admin-stat span,.admin-stat small,.admin-item p,.admin-item small,.admin-section-title>span,.admin-empty,.admin-footnote{color:#b7adc8!important}
+.admin-back,.admin-item a{color:#c7a7ff!important}.admin-actions input{background:#100b1d!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}
+.admin-actions button.danger{background:#713b53!important}.admin-status{background:#302342!important;color:#e4d4ff!important}
+.admin-notify-form{background:#171022!important;border-color:rgba(255,255,255,.1)!important}
+.admin-notify-form label{color:#e6d7ff!important}
+.admin-notify-form input,.admin-notify-form select,.admin-notify-form textarea{background:#100b1d!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}
+.admin-notify-feedback{color:#c7a7ff!important}
+.admin-link{color:#c7a7ff!important}
