@@ -101,3 +101,57 @@ body:has(.feed-layout),body:has(.fb-profile){background:#f0f2f5;color:#1c1e21}
 .fb-profile .profile-cover-preview{border:1px solid #ccd0d5}
 .fb-profile .profile-avatar-edit label,.fb-profile .profile-cover-preview label{background:#1877f2;color:#fff}
 @media(max-width:650px){.feed-layout{margin:16px auto 40px;gap:12px}.feed-sidebar{background:#fff}.post-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-profile{margin:16px auto 40px}.fb-cover{height:180px}.fb-profile-main{align-items:center;flex-direction:column;text-align:center;gap:8px;padding:0 14px 18px}.fb-avatar{width:118px;height:118px;flex-basis:118px;margin-top:-55px}.fb-profile-info h1{font-size:24px}.fb-stats{justify-content:center;gap:12px;flex-wrap:wrap}.fb-profile-tabs{padding:0 15px}.fb-edit-heading{padding:18px 15px 4px}.fb-profile .profile-editor{margin:10px 12px 15px}}
+
+/* Feed mobile: cabeçalho, atalhos e cartões sociais */
+.feed-topbar{height:76px;padding:0 22px}
+.feed-topbar .brand{font-size:29px;color:#1877f2}
+.feed-top-actions{display:flex;align-items:center;gap:12px}
+.feed-top-actions a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e4e6eb;color:#111;font-size:25px;font-weight:800}
+.feed-shortcuts{display:flex;align-items:center;justify-content:space-around;background:#fff;border-bottom:1px solid #ccd0d5;max-width:1160px;margin:0 auto;width:100%}
+.feed-shortcuts a{flex:1;text-align:center;padding:14px 4px;color:#65676b;font-size:22px;border-bottom:3px solid transparent}
+.feed-shortcuts a span{font-size:11px;font-weight:700;margin-left:4px}
+.feed-shortcuts a.active{color:#1877f2;border-color:#1877f2}
+.feed-layout{max-width:760px;grid-template-columns:1fr;gap:12px;margin:18px auto 50px}
+.feed-sidebar{display:none}
+.feed-main{width:100%;min-width:0}
+.feed-title{display:none}
+.composer,.post-card,.stories-panel{border-radius:0;border-left:0;border-right:0;box-shadow:none;margin-bottom:10px}
+.post-card{padding:14px 0 8px}
+.post-card .post-author,.post-card .post-content,.post-card .post-engagement,.post-card .post-actions,.post-card .comment-row,.post-card .form-message,.post-card .gift-picker{margin-left:14px;margin-right:14px}
+.post-author{padding:0 2px}
+.post-author .avatar-circle{width:44px;height:44px;flex-basis:44px}
+.post-author strong{font-size:14px}
+.post-author span{font-size:12px}
+.post-content{font-size:17px;line-height:1.45;margin-top:15px!important;margin-bottom:12px!important}
+.post-images{display:block;margin:0 0 5px!important}
+.post-images img{width:100%;max-height:none;max-width:100%;object-fit:contain;border-radius:0;background:#f0f2f5;margin:0 auto 4px}
+.post-engagement{display:flex;justify-content:space-between;align-items:center;padding:9px 0 10px;color:#65676b;font-size:13px;border-bottom:1px solid #e4e6eb}
+.post-engagement span:first-child{color:#65676b}
+.post-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:8px 0!important;border-top:0!important}
+.post-actions button{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 2px;font-size:20px;color:#606770!important;border-radius:8px}
+.post-actions button span{font-size:12px;font-weight:700;color:inherit}
+.post-actions button:hover{background:#f0f2f5}
+.comment-row{padding-bottom:8px}
+.stories-panel{padding:14px;margin-bottom:10px}
+.stories-row{gap:13px}
+.composer{padding:14px;margin-bottom:10px}
+.composer textarea{min-height:58px;font-size:15px}
+.composer-actions{flex-wrap:wrap}
+.sponsored-card{background:#fff}
+@media(max-width:760px){
+ .shell:has(.feed-layout){padding:0}
+ .feed-topbar{height:70px;padding:0 15px}
+ .feed-shortcuts{position:sticky;top:0;z-index:20}
+ .feed-shortcuts a{padding:12px 2px;font-size:20px}
+ .feed-shortcuts a span{display:none}
+ .feed-layout{margin:0 auto 40px;gap:0}
+ .feed-main{width:100%}
+ .post-card{border-radius:0}
+ .stories-panel{border-radius:0}
+ .composer{border-radius:0}
+}
+@media(min-width:761px){
+ .feed-layout{max-width:820px}
+ .feed-sidebar{display:block;position:static}
+ .feed-layout{grid-template-columns:200px minmax(0,1fr)}
+}
