@@ -372,3 +372,49 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 12% 0%,rg
  .notification-item button{margin-left:21px}
  .stories-sticky{top:43px}
 }
+
+
+/* Correcao: o painel de Stories nao pode cortar o comportamento sticky */
+.stories-panel.stories-sticky{
+  position:sticky;
+  top:49px;
+  z-index:40;
+  overflow:visible;
+  background:rgba(27,20,41,.97)!important;
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 10px 28px rgba(0,0,0,.24);
+}
+.feed-shortcuts{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:#fff;
+  box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+.fb-verified,.verified-mark{
+  display:inline-grid!important;
+  place-items:center!important;
+  flex:0 0 auto;
+  color:#fff!important;
+  background:linear-gradient(145deg,#61c4ff 0%,#1877f2 55%,#0756c7 100%)!important;
+  clip-path:polygon(50% 0%,60% 6%,72% 2%,80% 12%,92% 17%,92% 30%,100% 40%,96% 52%,100% 64%,90% 73%,88% 86%,75% 89%,66% 100%,54% 95%,42% 100%,33% 91%,20% 91%,16% 78%,5% 70%,9% 57%,0% 46%,8% 35%,7% 22%,20% 17%,28% 5%,40% 8%);
+  filter:drop-shadow(0 2px 3px rgba(24,119,242,.42));
+  font-family:Arial,sans-serif;
+  font-weight:900;
+  line-height:1;
+  text-shadow:0 1px 1px rgba(0,45,120,.35);
+}
+.fb-verified{
+  width:25px!important;
+  height:25px!important;
+  min-width:25px;
+  font-size:16px!important;
+  vertical-align:-3px;
+  margin-left:3px;
+}
+.verified-mark{width:19px;height:19px;font-size:12px!important}
+@media(max-width:760px){
+  .stories-panel.stories-sticky{top:43px}
+}
