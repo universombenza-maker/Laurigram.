@@ -269,3 +269,33 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 12% 0%,rg
 .public-profile-posts{padding:22px 25px 28px}
 .public-profile-posts h2{font:800 19px Manrope;margin:0 0 15px}
 @media(max-width:760px){.public-profile-bio{padding:0 15px 16px}.public-profile-posts{padding:18px 15px 24px}}
+
+/* Publicidade no feed — área própria, clara e responsiva */
+.sponsored-section{display:grid;gap:12px;margin:0 0 20px}
+.sponsored-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:2px 2px 0}
+.sponsored-heading h2{font:800 19px Manrope;margin:5px 0 0;color:#f8f2ff}
+.sponsored-label,.sponsored-tag{font-size:9px;font-weight:800;letter-spacing:1px;color:#d7b7ff;border:1px solid #a65bff55;background:#8d35ff18;border-radius:30px;padding:6px 9px}
+.sponsored-grid{display:grid;gap:12px}
+.sponsored-card{position:relative;overflow:hidden;padding:17px;border-radius:18px;border:1px solid rgba(190,145,255,.24);background:linear-gradient(145deg,#241637,#130d20 72%);box-shadow:0 12px 30px #0003}
+.sponsored-card-top{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.sponsored-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(135deg,#8d35ff,#c54be8);color:#fff}
+.sponsored-tag{padding:5px 8px;letter-spacing:.5px;text-transform:uppercase}
+.sponsored-card h3{font:800 17px Manrope;margin:0 0 7px;color:#fff}
+.sponsored-card p{font-size:13px;line-height:1.6;color:#c9bddb;margin:0}
+.sponsored-image{display:block;width:100%;max-height:390px;object-fit:cover;border-radius:13px;margin-top:13px}
+.sponsored-cta{display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:10px 15px;border-radius:10px;background:linear-gradient(110deg,#7426e8,#b33fda);color:#fff;font-size:12px;font-weight:800}
+.blue-store-section{margin:18px 0}
+.blue-store-card{display:flex;align-items:center;gap:15px;padding:18px;border:1px solid #348df055;border-radius:17px;background:radial-gradient(circle at 90% 0%,#348df022,transparent 38%),linear-gradient(145deg,#1b2841,#171020)}
+.blue-store-icon{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#2589f5,#1764d8);color:#fff;font-size:29px;font-weight:900;box-shadow:0 8px 25px #1877f244}
+.blue-store-copy{min-width:0;flex:1}
+.blue-store-title{font:800 17px Manrope;color:#fff;display:flex;align-items:center;gap:7px}
+.blue-store-check{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#348df0;color:#fff;font-size:12px}
+.blue-store-copy p,.blue-store-note{font-size:11px;line-height:1.55;color:#b9c7dc;margin:6px 0}
+.blue-store-price{display:block;color:#83baff;font-size:13px;margin-top:8px}
+.blue-store-status{display:block;color:#78d9a5;font-size:12px;margin-top:8px}
+.blue-store-status.pending{color:#f0ca79}
+.blue-store-card form{flex:0 0 auto}
+.blue-store-card button{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(110deg,#176fe0,#348df0);color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.blue-store-card button:disabled{opacity:.5;cursor:not-allowed}
+.blue-store-note{margin-top:9px}
+@media(max-width:560px){.sponsored-card{padding:14px;border-radius:15px}.sponsored-card h3{font-size:15px}.blue-store-card{align-items:flex-start;flex-wrap:wrap;padding:14px;gap:11px}.blue-store-icon{width:45px;height:45px;flex-basis:45px;font-size:24px}.blue-store-copy{flex-basis:calc(100% - 60px)}.blue-store-card form{width:100%}.blue-store-card button{width:100%}.sponsored-heading h2{font-size:17px}}
