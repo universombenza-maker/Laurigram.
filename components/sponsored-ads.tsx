@@ -2,12 +2,13 @@
 type Ad={id:string;title:string;body:string;image_url:string|null;destination_url:string|null};
 export default function SponsoredAds({ads}:{ads:Ad[]}) {
  if(!ads.length)return null;
- return <section aria-label="Publicações patrocinadas" style={{display:"grid",gap:14,marginBottom:18}}>
-  {ads.map(ad=><article key={ad.id} style={{background:"var(--card, #fff)",border:"1px solid var(--border, #ddd)",borderRadius:16,padding:16,overflow:"hidden"}}>
-   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}><strong>{ad.title}</strong><span className="eyebrow">PATROCINADO</span></div>
-   <p>{ad.body}</p>
-   {ad.image_url&&<img src={ad.image_url} alt={ad.title} loading="lazy" style={{display:"block",width:"100%",maxHeight:360,objectFit:"cover",borderRadius:12,marginTop:10}}/>}
-   {ad.destination_url&&<a href={ad.destination_url} target="_blank" rel="noopener noreferrer" className="primary-button" style={{display:"inline-block",marginTop:12}}>Saber mais</a>}
-  </article>)}
+ return <section className="sponsored-section" aria-label="Publicações patrocinadas">
+  <div className="sponsored-heading"><div><span className="eyebrow">EM DESTAQUE</span><h2>Patrocinado para ti</h2></div><span className="sponsored-label">PUBLICIDADE</span></div>
+  <div className="sponsored-grid">{ads.map(ad=><article className="sponsored-card" key={ad.id}>
+   <div className="sponsored-card-top"><span className="sponsored-mark">✦</span><span className="sponsored-tag">Patrocinado</span></div>
+   <h3>{ad.title}</h3><p>{ad.body}</p>
+   {ad.image_url&&<img className="sponsored-image" src={ad.image_url} alt={ad.title} loading="lazy"/>}
+   {ad.destination_url&&<a href={ad.destination_url} target="_blank" rel="noopener noreferrer" className="sponsored-cta">Saber mais <span aria-hidden="true">→</span></a>}
+  </article>)}</div>
  </section>;
 }
