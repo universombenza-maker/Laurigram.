@@ -1,0 +1,12 @@
+"use client";
+import {useEffect,useRef,useState} from "react";
+import {createClient} from "@/lib/supabase/client";
+type Message={id:string;sender_id:string;receiver_id:string;body:string;created_at:string};
+export default function ChatWindow({userId,friendId,friendName,initial}:{userId:string;friendId:string;friendName:string;initial:Message[]}){
+ const [messages,setMessages]=useState(initial),[body,setBody]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ const end=useRef<HTMLDivElement>(null);
+ useEffect(()=>{const db=createClient();const channel=db.channel("chat-"+[userId,friendId].sort().join("-")).on("postgres_changes",{event:"INSERT",schema:"public",table:"laurigram_messages"},payload=>{const m=payload.new as Message;if((m.sender_id===userId&&m.receiver_id===friendId)||(m.sender_id===friendId&&m.receiver_id===userId))setMessages(old=>old.some(x=>x.id===m.id)?old:[...old,m]);}).subscribe();return()=>{db.removeChannel(channel);};},[userId,friendId]);
+ useEffect(()=>{end.current?.scrollIntoView({behavior:"smooth"});},[messages]);
+ async function send(e:React.FormEvent){e.preventDefault();const value=body.trim();if(!value||busy)return;setBusy(true);setError("");const {data,error:err}=await createClient().from("laurigram_messages").insert({sender_id:userId,receiver_id:friendId,body:value}).select("id,sender_id,receiver_id,body,created_at").single();if(err)setError(err.message);else{setMessages(old=>[...old,data as Message]);setBody("");}setBusy(false);}
+ return <section className="chat-window"><div className="chat-messages">{messages.length?messages.map(m=><div className={m.sender_id===userId?"chat-bubble mine":"chat-bubble"} key={m.id}><p>{m.body}</p><small>{new Date(m.created_at).toLocaleString("pt-AO",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"})}</small></div>):<p className="friends-empty">Esta conversa está vazia. Diz olá a {friendName}!</p>}<div ref={end}/></div>{error&&<p className="form-message">{error}</p>}<form className="chat-compose" onSubmit={send}><input value={body} onChange={e=>setBody(e.target.value)} placeholder={"Mensagem para "+friendName+"..."} maxLength={3000}/><button disabled={busy||!body.trim()}>{busy?"A enviar…":"Enviar"}</button></form></section>;
+}
