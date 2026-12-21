@@ -19,10 +19,15 @@ export default async function DashboardPage(){
  db.from("laurigram_verification_requests").select("id,status,price_credits,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(5)
  ]);
  const profile=p.data, wallet=w.data, incoming=gi.data||[],outgoing=go.data||[],expiry=profile?.is_verified_until?new Date(profile.is_verified_until):null,days=expiry&&expiry.getTime()>Date.now()?Math.ceil((expiry.getTime()-Date.now())/86400000):0;
+ const {data:recentPosts}=await db.from("laurigram_posts").select("id,content,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(30);
+ const postIds=(recentPosts||[]).map(x=>x.id);
+ const [{data:postLikes},{data:postComments}]=postIds.length?await Promise.all([db.from("laurigram_post_likes").select("post_id").in("post_id",postIds),db.from("laurigram_comments").select("post_id").in("post_id",postIds)]):[{data:[]},{data:[]}];
+ const engagement=(id:string)=>(postLikes||[]).filter(x=>x.post_id===id).length+(postComments||[]).filter(x=>x.post_id===id).length;
+ const strongest=[...(recentPosts||[])].sort((a,b)=>engagement(b.id)-engagement(a.id)).slice(0,6);
  const list=(rows:any[],render:(x:any)=>any,empty:string)=>(rows.length?rows.map(render):<p className="dash-empty">{empty}</p>);
  return <main className="shell"><header className="topbar"><a className="brand" href="/feed"><BrandLogo size={40}/> laurigram</a><nav className="dash-nav"><a href="/feed">Feed</a><a href="/profile">Perfil</a><a href="/wallet">Carteira</a><form action="/auth/signout" method="post"><button>Sair</button></form></nav></header><section className="dash-wrap">
  <div className="dash-head"><div><span className="eyebrow">A TUA CONTA</span><h1>Painel do utilizador</h1><p>Olá, {profile?.full_name||user.email}. Acompanha aqui a tua actividade, carteira e ganhos.</p></div><a className="dash-primary" href="/feed">＋ Nova publicação</a></div>
- <div className="dash-grid">
+ <section className="dash-panel dash-top-posts"><div className="dash-panel-title"><div><span className="eyebrow">DESEMPENHO</span><h2>Publicações mais fortes</h2></div><a href="/profile">Ver perfil</a></div>{strongest.length?strongest.map(x=><a className="dash-row dash-post-performance" href={"/feed#post-"+x.id} key={x.id}><div><b>{x.content?.slice(0,90)||"Publicação com fotografias"}</b><small>{new Date(x.created_at).toLocaleDateString("pt-AO")} · {engagement(x.id)} interacções (gostos + comentários)</small></div><strong>{engagement(x.id)}</strong></a>):<p className="dash-empty">As tuas publicações e estatísticas vão aparecer aqui.</p>}</section><div className="dash-grid">
  <article className="dash-card dash-wallet"><span>Saldo de créditos</span><strong>{money(Number(wallet?.credit_balance_kz??Number(wallet?.credits_balance||0)*30))}</strong><small>1 crédito = 30 Kz</small><a href="/wallet">Gerir carteira →</a></article>
  <article className="dash-card"><span>Ganhos disponíveis</span><strong>{money(Number(wallet?.earnings_available_kz||0))}</strong><small>Prontos para levantamento</small></article>
  <article className="dash-card"><span>Ganhos pendentes</span><strong>{money(Number(wallet?.earnings_pending_kz||0))}</strong><small>Em processamento</small></article>
