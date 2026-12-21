@@ -2,6 +2,7 @@ import {createClient} from "@/lib/supabase/server";
 import {redirect} from "next/navigation";
 import BrandLogo from "@/components/brand-logo";
 import FriendsPanel from "@/components/friends-panel";
+import LanguageSwitcher from "@/components/language-switcher";
 export const dynamic="force-dynamic";
 export default async function FriendsPage(){
  const db=await createClient();const {data:{user}}=await db.auth.getUser();if(!user)redirect("/");
@@ -18,5 +19,5 @@ export default async function FriendsPage(){
  const outgoing=withPerson.filter(r=>r.status==="pending"&&r.requester_id===user.id);
  const known=new Set(rows.filter(r=>r.status!=="rejected").map(r=>r.requester_id===user.id?r.addressee_id:r.requester_id));
  const discover=(people||[]).filter(p=>!known.has(p.id));
- return <main className="shell"><header className="topbar"><a className="brand" href="/feed"><BrandLogo size={40}/> laurigram</a><nav className="dash-nav"><a href="/feed">Feed</a><a className="active" href="/friends">Amigos</a><a href="/messages">Conversas</a></nav></header><section className="friends-wrap"><span className="eyebrow">A TUA COMUNIDADE</span><h1>Amigos e conversas</h1><p>Envia pedidos de amizade. Depois de aceites, podem conversar em privado.</p><FriendsPanel userId={user.id} people={discover} incoming={incoming} outgoing={outgoing} friends={accepted}/></section></main>;
+ return <main className="shell"><header className="topbar"><a className="brand" href="/feed"><BrandLogo size={40}/> laurigram</a><nav className="dash-nav"><a href="/feed">Feed</a><a className="active" href="/friends">Amigos</a><a href="/messages">Conversas</a><LanguageSwitcher/></nav></header><section className="friends-wrap"><span className="eyebrow">A TUA COMUNIDADE</span><h1>Amigos e conversas</h1><p>Envia pedidos de amizade. Depois de aceites, podem conversar em privado.</p><FriendsPanel userId={user.id} people={discover} incoming={incoming} outgoing={outgoing} friends={accepted}/></section></main>;
 }
