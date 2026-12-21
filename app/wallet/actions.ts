@@ -39,3 +39,11 @@ export async function requestWithdrawal(formData:FormData){
  revalidatePath("/wallet");revalidatePath("/dashboard");
  redirect("/wallet?success=Pedido+de+levantamento+enviado");
 }
+
+export async function requestBlueVerification(){
+ const db=await signedIn();
+ const {error}=await db.rpc("laurigram_request_verification");
+ if(error) redirect("/wallet?error="+encodeURIComponent(error.message));
+ revalidatePath("/wallet");revalidatePath("/dashboard");revalidatePath("/profile");
+ redirect("/wallet?success=Pedido+do+Selo+Azul+enviado+para+aprovação");
+}
