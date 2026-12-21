@@ -1,0 +1,10 @@
+"use client";
+import {useState} from "react";
+import {createClient} from "@/lib/supabase/client";
+type Notice={id:string;title:string;message:string;notification_type:string;is_read:boolean;created_at:string};
+export default function NotificationList({initial}:{initial:Notice[]}){
+ const [items,setItems]=useState(initial),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ async function markOne(id:string){setBusy(true);setError("");const {error}=await createClient().from("laurigram_notifications").update({is_read:true}).eq("id",id);if(error)setError(error.message);else setItems(rows=>rows.map(n=>n.id===id?{...n,is_read:true}:n));setBusy(false);}
+ async function markAll(){setBusy(true);setError("");const {error}=await createClient().from("laurigram_notifications").update({is_read:true}).eq("is_read",false);if(error)setError(error.message);else setItems(rows=>rows.map(n=>({...n,is_read:true})));setBusy(false);}
+ return <section className="notifications-list"><div className="notifications-heading"><div><span className="eyebrow">CENTRO DE ALERTAS</span><h1>Notificações</h1><p>Mensagens e novidades da tua conta.</p></div><button type="button" onClick={markAll} disabled={busy||!items.some(n=>!n.is_read)}>Marcar todas como lidas</button></div>{error&&<p className="form-message">{error}</p>}{items.length?items.map(n=><article className={n.is_read?"notification-item":"notification-item unread"} key={n.id}><span className="notification-dot"/><div><strong>{n.title}</strong><p>{n.message}</p><small>{new Date(n.created_at).toLocaleString("pt-AO",{dateStyle:"medium",timeStyle:"short"})}</small></div>{!n.is_read&&<button type="button" disabled={busy} onClick={()=>markOne(n.id)}>Marcar lida</button>}</article>):<div className="notifications-empty"><span>♧</span><h2>Estás em dia!</h2><p>Quando receberes uma notificação, ela aparecerá aqui.</p></div>}</section>;
+}
