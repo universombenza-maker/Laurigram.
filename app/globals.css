@@ -304,3 +304,15 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 12% 0%,rg
 .stories-sticky{position:sticky;top:132px;z-index:18;backdrop-filter:blur(16px);background:rgba(25,16,39,.96)!important}
 .stories-sticky .fb-stories-row{order:0}
 @media(max-width:760px){.stories-sticky{top:119px}}
+
+
+.story-music-input{padding:0 12px 10px}
+.story-music-input input{width:100%;min-height:40px;border:1px solid rgba(190,160,230,.28);border-radius:12px;background:rgba(255,255,255,.06);color:inherit;padding:9px 12px;font:inherit;font-size:13px}
+.story-music-input input::placeholder{color:rgba(230,220,245,.62)}
+.story-spotify-player{position:relative;z-index:3;margin:10px 14px;border-radius:12px;overflow:hidden;background:#121212}
+.story-social-row{position:relative;z-index:4;padding:8px 14px 14px}
+.story-owner-stats{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#fff}
+.story-owner-stats span{font-weight:700}
+.story-owner-stats small{color:rgba(255,255,255,.78);line-height:1.4}
+.story-like{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px;background:rgba(20,12,30,.78);color:white;font-weight:700}
+.story-like.active{background:#7c3aed;border-color:#a78bfa}
