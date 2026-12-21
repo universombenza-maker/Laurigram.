@@ -15,7 +15,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{userna
  const verified=!!profile.is_verified&&!!profile.is_verified_until&&new Date(profile.is_verified_until)>new Date();
  return <main className="shell"><header className="topbar"><a className="brand" href="/feed"><BrandLogo size={40}/> laurigram</a><a className="top-note" href="/feed">Voltar ao feed</a></header>
  <section className="fb-profile public-fb-profile"><div className="fb-cover" style={{backgroundImage:profile.cover_url?"url("+profile.cover_url+")":undefined}}/>
- <div className="fb-profile-main"><div className="fb-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt={"Foto de "+(profile.full_name||"utilizador")}/ >:(profile.full_name||"L").slice(0,1).toUpperCase()}</div>
+ <div className="fb-profile-main"><div className="fb-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt={"Foto de "+(profile.full_name||"utilizador")}/>:(profile.full_name||"L").slice(0,1).toUpperCase()}</div>
  <div className="fb-profile-info"><h1>{profile.full_name||"Utilizador"} {verified&&<span className="fb-verified" title="Selo Azul ativo">✓</span>}</h1><p>@{profile.username}</p><div className="fb-stats"><span><b>{followers||0}</b> Seguidores</span><span><b>{following||0}</b> A seguir</span></div></div></div>
  {profile.bio&&<p className="public-profile-bio">{profile.bio}</p>}
  <div className="fb-profile-tabs"><a className="active" href={"/u/"+profile.username}>Publicações</a><a href="/feed">Feed</a>{profile.id===user.id&&<a href="/profile">Editar perfil</a>}</div>
