@@ -335,3 +335,40 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 12% 0%,rg
 .reaction-picker button{width:42px;height:42px;border:0;border-radius:50%;background:transparent;font-size:25px;cursor:pointer;transition:transform .15s ease,background .15s ease}
 .reaction-picker button:hover{background:rgba(110,80,220,.10);transform:scale(1.18)}
 .reaction-picker button:disabled{opacity:.55;cursor:wait}
+
+
+/* Selo azul verificado — roseta azul inspirada no padrão visual do Facebook */
+.verified-mark,.fb-verified{clip-path:polygon(50% 0%,61% 7%,74% 3%,81% 15%,94% 20%,93% 34%,100% 50%,93% 64%,94% 79%,80% 84%,73% 97%,60% 93%,50% 100%,39% 93%,26% 97%,19% 84%,6% 79%,7% 64%,0% 50%,7% 35%,6% 20%,20% 15%,27% 3%,40% 7%);background:linear-gradient(145deg,#54b8ff,#1877f2 58%,#0756c7)!important;color:#fff!important;filter:drop-shadow(0 1px 3px #1877f255)}
+.verified-mark{width:18px;height:18px;font-size:11px!important}
+.fb-verified{width:23px;height:23px;font-size:15px;border:0;box-shadow:0 2px 8px #1877f255}
+.notification-bell{position:relative!important;font-size:22px!important}
+.notification-bell span{position:absolute;top:-5px;right:-6px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border:2px solid #fff;border-radius:20px;background:#e53955;color:#fff;font-size:9px;font-weight:800;line-height:1}
+.notifications-list{max-width:780px;width:100%;margin:35px auto 70px}
+.notifications-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
+.notifications-heading h1{font:800 32px Manrope;margin:7px 0}
+.notifications-heading p{font-size:13px;color:var(--muted);margin:0}
+.notifications-heading button,.notification-item button{border:1px solid #a65bff55;border-radius:10px;background:#2b1b40;color:#e6d5ff;padding:10px 13px;font-size:11px;font-weight:800;cursor:pointer}
+.notifications-heading button:disabled,.notification-item button:disabled{opacity:.5}
+.notification-item{display:flex;align-items:flex-start;gap:12px;padding:17px;margin:9px 0;border:1px solid var(--line);border-radius:15px;background:linear-gradient(150deg,#211631,#15101f)}
+.notification-item.unread{border-color:#8b50d866;background:linear-gradient(150deg,#2b1a43,#171020)}
+.notification-dot{width:9px;height:9px;flex:0 0 9px;margin-top:6px;border-radius:50%;background:transparent}
+.notification-item.unread .notification-dot{background:#a65bff;box-shadow:0 0 0 4px #a65bff22}
+.notification-item>div{flex:1;min-width:0}
+.notification-item strong{font-size:14px;color:#fff}
+.notification-item p{font-size:13px;line-height:1.55;color:#d0c4df;margin:6px 0}
+.notification-item small{font-size:10px;color:var(--muted)}
+.notifications-empty{text-align:center;padding:45px 20px;border:1px solid var(--line);border-radius:17px;background:#1b1429}
+.notifications-empty>span{font-size:35px;color:#b88aff}
+.notifications-empty h2{font:800 19px Manrope;margin:10px 0}
+.notifications-empty p{font-size:12px;color:var(--muted)}
+/* Atalhos e Stories acompanham a rolagem, ficando sempre visíveis acima do feed */
+.feed-shortcuts{position:sticky;top:0;z-index:35}
+.stories-sticky{position:sticky;top:49px;z-index:30;backdrop-filter:blur(16px);background:rgba(25,16,39,.97)!important;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+@media(max-width:760px){
+ .notifications-list{margin:22px auto 55px;padding:0 14px}
+ .notifications-heading{align-items:flex-start;flex-direction:column}
+ .notifications-heading h1{font-size:27px}
+ .notification-item{padding:14px;flex-wrap:wrap}
+ .notification-item button{margin-left:21px}
+ .stories-sticky{top:43px}
+}
