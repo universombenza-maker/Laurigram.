@@ -418,3 +418,42 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 12% 0%,rg
 @media(max-width:760px){
   .stories-panel.stories-sticky{top:43px}
 }
+
+
+/* Amigos e mensagens privadas */
+.friends-wrap{max-width:900px;width:100%;margin:38px auto 70px}
+.friends-wrap>h1{font:800 32px Manrope;margin:8px 0}
+.friends-wrap>p{color:var(--muted);font-size:13px;margin:0 0 25px}
+.friends-panel{display:grid;gap:18px}
+.friends-section{background:#1b1429;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:15px}
+.friends-section h2{font:800 18px Manrope;margin:0 0 14px}
+.friends-section h2 small{font:700 11px 'DM Sans';color:#bfa5ed;margin-left:7px}
+.friend-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.friend-person{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+.friend-avatar{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#8958ef,#e56bc1);font-weight:800;color:white}
+.friend-avatar img{width:100%;height:100%;object-fit:cover}
+.friend-person b,.friend-link-copy b{display:block;font-size:13px}
+.friend-person small,.friend-link-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.friend-row button,.friend-chat-link,.friend-discover-card button{border:0;border-radius:10px;background:linear-gradient(100deg,#8958ef,#c55bd2);color:white;padding:10px 13px;font-size:11px;font-weight:800;cursor:pointer}
+.friend-row button.secondary{background:#332840;color:#ddd0ee}
+.friend-row button:disabled,.friend-discover-card button:disabled{opacity:.55}
+.friends-empty{font-size:12px;color:var(--muted);padding:12px 0}
+.friends-discover{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.friend-discover-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:15px 10px;background:#241b35;border:1px solid var(--line);border-radius:14px;min-width:0}
+.friend-discover-card b{font-size:12px}.friend-discover-card small{font-size:10px;color:var(--muted)}
+.friend-discover-card button{margin-top:5px;width:100%;padding:10px 5px}
+.friend-link-row{color:var(--text);text-decoration:none}
+.friend-link-copy{flex:1}
+.chat-wrap{max-width:760px}
+.chat-heading{display:flex;align-items:center;gap:12px;background:#1b1429;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
+.chat-heading h1{font:800 19px Manrope;margin:0 0 4px}.chat-heading p{font-size:11px;color:var(--muted);margin:0}
+.chat-window{height:min(66vh,680px);min-height:390px;display:flex;flex-direction:column;background:#1b1429;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.chat-messages{flex:1;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:10px}
+.chat-bubble{align-self:flex-start;max-width:78%;background:#302440;border-radius:15px 15px 15px 4px;padding:10px 13px}
+.chat-bubble.mine{align-self:flex-end;background:linear-gradient(120deg,#7146c7,#9a55c9);border-radius:15px 15px 4px 15px}
+.chat-bubble p{font-size:13px;line-height:1.5;margin:0 0 5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-bubble small{font-size:9px;opacity:.75}
+.chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:#120d1d;color:white;padding:12px;font-size:13px;outline:none}
+.chat-compose button{border:0;border-radius:11px;background:linear-gradient(100deg,#8958ef,#c55bd2);color:white;padding:0 16px;font-size:12px;font-weight:800}
+@media(max-width:600px){.friends-wrap{margin:22px auto 55px;padding:0 4px}.friends-wrap>h1{font-size:26px}.friends-section{padding:14px}.friends-discover{grid-template-columns:repeat(2,minmax(0,1fr))}.friend-row{gap:7px;flex-wrap:wrap}.friend-person{min-width:130px}.friend-row button{padding:9px}.chat-window{height:68vh;min-height:360px}.chat-compose{padding:9px}.chat-compose button{padding:0 12px}}
