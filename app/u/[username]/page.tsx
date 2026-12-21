@@ -1,0 +1,24 @@
+import {createClient} from "@/lib/supabase/server";
+import {notFound,redirect} from "next/navigation";
+import BrandLogo from "@/components/brand-logo";
+export const dynamic="force-dynamic";
+export default async function PublicProfilePage({params}:{params:Promise<{username:string}>}){
+ const {username}=await params;const db=await createClient();
+ const {data:{user}}=await db.auth.getUser();if(!user)redirect("/");
+ const {data:profile}=await db.from("profiles").select("id,full_name,username,bio,avatar_url,cover_url,is_verified,is_verified_until,created_at").eq("username",decodeURIComponent(username).toLowerCase()).maybeSingle();
+ if(!profile)notFound();
+ const [{count:followers},{count:following},{data:posts}]=await Promise.all([
+  db.from("laurigram_follows").select("follower_id",{count:"exact",head:true}).eq("following_id",profile.id),
+  db.from("laurigram_follows").select("following_id",{count:"exact",head:true}).eq("follower_id",profile.id),
+  db.from("laurigram_posts").select("id,content,image_urls,created_at").eq("user_id",profile.id).order("created_at",{ascending:false}).limit(30)
+ ]);
+ const verified=!!profile.is_verified&&!!profile.is_verified_until&&new Date(profile.is_verified_until)>new Date();
+ return <main className="shell"><header className="topbar"><a className="brand" href="/feed"><BrandLogo size={40}/> laurigram</a><a className="top-note" href="/feed">Voltar ao feed</a></header>
+ <section className="fb-profile public-fb-profile"><div className="fb-cover" style={{backgroundImage:profile.cover_url?"url("+profile.cover_url+")":undefined}}/>
+ <div className="fb-profile-main"><div className="fb-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt={"Foto de "+(profile.full_name||"utilizador")}/ >:(profile.full_name||"L").slice(0,1).toUpperCase()}</div>
+ <div className="fb-profile-info"><h1>{profile.full_name||"Utilizador"} {verified&&<span className="fb-verified" title="Selo Azul ativo">✓</span>}</h1><p>@{profile.username}</p><div className="fb-stats"><span><b>{followers||0}</b> Seguidores</span><span><b>{following||0}</b> A seguir</span></div></div></div>
+ {profile.bio&&<p className="public-profile-bio">{profile.bio}</p>}
+ <div className="fb-profile-tabs"><a className="active" href={"/u/"+profile.username}>Publicações</a><a href="/feed">Feed</a>{profile.id===user.id&&<a href="/profile">Editar perfil</a>}</div>
+ <section className="public-profile-posts"><h2>Publicações</h2>{posts?.length?<div className="explore-post-grid">{posts.map(p=>{const images=Array.isArray(p.image_urls)?p.image_urls:[];return <a className="explore-post" href={"/feed#post-"+p.id} key={p.id}>{images[0]?<img src={images[0]} alt="Publicação"/>:<div className="explore-post-text">{p.content||"Uma partilha da comunidade."}</div>}<div className="explore-post-meta"><strong>{profile.full_name||"Utilizador"}</strong><small>{new Date(p.created_at).toLocaleDateString("pt-AO",{day:"2-digit",month:"short"})}</small></div></a>})}</div>:<p className="dash-empty">Ainda não há publicações.</p>}</section>
+ </section></main>;
+}
