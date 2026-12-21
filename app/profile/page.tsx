@@ -1,7 +1,7 @@
 import {createClient} from "@/lib/supabase/server";
 import {redirect} from "next/navigation";
 import BrandLogo from "@/components/brand-logo";
-import ProfileEditor from "@/components/profile-editor";
+import ProfileEditMenu from "@/components/profile-edit-menu";
 export const dynamic="force-dynamic";
 export default async function ProfilePage(){
  const db=await createClient();const {data:{user}}=await db.auth.getUser();if(!user)redirect("/");
@@ -19,7 +19,6 @@ export default async function ProfilePage(){
    <div className="fb-profile-info" style={{width:"100%",textAlign:"center"}}><h1>{data?.full_name||"Utilizador"} {verified&&<span className="fb-verified" title="Selo Azul ativo" style={{width:22,height:22,fontSize:13,verticalAlign:"middle",background:"linear-gradient(145deg,#55b5ff,#1769df)",border:"2px solid #d9edff",boxShadow:"0 2px 10px #2789f688"}}>✓</span>}</h1><p>@{data?.username||"utilizador"} · {followers||0} seguidores</p><div className="fb-stats" style={{justifyContent:"center",gap:24,fontSize:14}}><span><b style={{fontSize:19}}>{followers||0}</b> Seguidores</span><span><b style={{fontSize:19}}>{following||0}</b> A seguir</span><span><b style={{fontSize:19}}>{myPosts?.length||0}</b> Publicações</span></div></div>
   </div>
   <div className="fb-profile-tabs"><a className="active" href="/profile">Publicações</a><a href="/feed">Feed</a></div><section className="public-profile-posts"><h2>As tuas publicações</h2>{myPosts?.length?<div className="explore-post-grid">{myPosts.map(p=>{const images=Array.isArray(p.image_urls)?p.image_urls:[];return <a className="explore-post" href={"/feed#post-"+p.id} key={p.id}>{images.length>1?<div className="profile-mosaic">{images.slice(0,4).map((url:string,i:number)=><img key={url} src={url} alt={"Fotografia "+(i+1)}/>)}</div>:images[0]?<img src={images[0]} alt="Publicação"/>:<div className="explore-post-text">{p.content||"Uma partilha da comunidade."}</div>}<div className="explore-post-meta"><strong>{data?.full_name||"Tu"}</strong><small>{new Date(p.created_at).toLocaleDateString("pt-AO",{day:"2-digit",month:"short"})}</small></div></a>})}</div>:<p className="dash-empty">Ainda não publicaste. Vai ao feed para partilhar a primeira fotografia.</p>}</section>
-  <div className="fb-edit-heading"><div><span className="eyebrow">PERFIL</span><h2>Editar informações</h2><p>Actualiza a tua fotografia, capa, nome e biografia.</p></div></div>
-  <ProfileEditor userId={user.id} initial={{full_name:data?.full_name||"",username:data?.username||"",bio:data?.bio||"",avatar_url:data?.avatar_url||null,cover_url:data?.cover_url||null}}/>
+  <ProfileEditMenu userId={user.id} initial={{full_name:data?.full_name||"",username:data?.username||"",bio:data?.bio||"",avatar_url:data?.avatar_url||null,cover_url:data?.cover_url||null}}/>
  </section></main>;
 }
